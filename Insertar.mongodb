@@ -1,0 +1,185 @@
+use("MonPet")
+
+db.refugios.insertOne(
+{
+  _id: 1,
+  nombre: "Refugio MonPet",
+  direccion: {
+    ciudad: "Soacha",
+    barrio: "Compartir",
+    calle: "Cra 12 #45-20"
+  },
+  telefono: "3001112233",
+  correo: "contacto@monpet.com",
+  capacidad: 100,
+  activo: true
+}
+)
+
+db.usuarios.insertMany([
+{
+  _id: 1,
+  nombre: "Juan",
+  apellido: "Perez",
+  correo: "juanperez@gmail.com",
+  telefono: "3104567890",
+  direccion: {
+    ciudad: "Soacha",
+    barrio: "Compartir"
+  },
+  rol: "cliente",
+  fechaRegistro: "2026-05-25",
+  activo: true
+},
+{
+  _id: 2,
+  nombre: "Laura",
+  apellido: "Gomez",
+  correo: "laura@gmail.com",
+  telefono: "3209876541",
+  direccion: {
+    ciudad: "Soacha",
+    barrio: "Ciudad Latina"
+  },
+  rol: "administrador",
+  fechaRegistro: "2026-05-20",
+  activo: true
+}
+])
+
+db.mascotas.insertMany([
+{
+  _id: 101,
+  nombre: "Max",
+  tipo: "Perro",
+  raza: "Golden Retriever",
+  edad: 3,
+  color: "Dorado",
+  peso: 28.5,
+  vacunado: true,
+},
+{
+  _id: 102,
+  nombre: "Michi",
+  tipo: "Gato",
+  raza: "Siames",
+  edad: 2,
+  color: "Blanco",
+  peso: 4.2,
+  vacunado: true,
+
+}
+])
+
+db.solicitud_citas.insertMany([
+{
+  _id: 8001,
+  mascota_id: 101,
+  usuario_id: 1,
+  fecha: "2026-06-01",
+  hora: "10:30 AM",
+  estado: "Pendiente"
+},
+{
+  _id: 8002,
+  mascota_id: 102,
+  usuario_id: 1,
+  tipoCita: "Baño",
+  fecha: "2026-06-03",
+  hora: "02:00 PM",
+  estado: "Confirmada"
+}
+])
+
+db.veterinarios.insertMany([
+{
+  _id: 3001,
+  nombre: "Camila",
+  apellido: "Rodriguez",
+  especialidad: "Veterinaria General",
+  correo: "camila@monpet.com",
+  telefono: "3112223344",
+  experiencia: 5
+},
+{
+  _id: 3002,
+  nombre: "Andres",
+  apellido: "Morales",
+  especialidad: "Cirugía Veterinaria",
+  correo: "andres@monpet.com",
+  telefono: "3201112233",
+  experiencia: 8
+}
+])
+
+db.historial_medico.insertMany([
+  {
+    _id: 9001,
+    mascota_id: 101,
+    veterinario_id: 3001,
+    fecha: "2026-05-20",
+    diagnostico: "Control general en buen estado",
+    tratamiento: "Vacuna aplicada",
+    observaciones: "Sin novedades"
+  },
+  {
+    _id: 9002,
+    mascota_id: 102,
+    veterinario_id: 3002,
+    fecha: "2026-05-22",
+    diagnostico: "Revisión rutinaria",
+    tratamiento: "Desparasitación",
+    observaciones: "Recuperación normal"
+  }
+])
+
+db.reportes.insertMany([
+  {
+    _id: 10001,
+    tipoReporte: "Perdida",
+    fechaReporte: "2026-05-25",
+    mascota: {
+      nombre: "Max",
+      tipo: "Perro",
+      raza: "Golden Retriever",
+      color: "Dorado",
+      edad: 3
+    },
+    propietario: {
+      nombre: "Juan Perez",
+      telefono: "3104567890",
+      correo: "juanperez@gmail.com"
+    },
+    ubicacion: {
+      ciudad: "Soacha",
+      barrio: "Compartir"
+    },
+    descripcion: "Se perdió cerca al parque principal y llevaba collar azul.",
+    estado: "Activo"
+  },
+
+  {
+    _id: 10002,
+    tipoReporte: "Abandono",
+    fechaReporte: "2026-05-24",
+    mascota: {
+      nombre: "Luna",
+      tipo: "Gato",
+      raza: "Criollo",
+      color: "Negro",
+      edad: 1
+    },
+    reportadoPor: {
+      nombre: "Laura Gomez",
+      telefono: "3209876541"
+    },
+    ubicacion: {
+      ciudad: "Bogotá",
+      barrio: "Suba"
+    },
+    descripcion: "El gato fue encontrado abandonado en una caja cerca de una tienda.",
+    estado: "En revisión"
+  }
+])
+
+db.reportes.find()
